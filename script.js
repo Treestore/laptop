@@ -1,6 +1,7 @@
-/* ================= 1. AUTOCOMPLETE TÌM KIẾM ================= */
+/* ================= 1. TÌM KIẾM VÀ LỌC SẢN PHẨM ================= */
 const searchInput = document.getElementById("search-input");
 const searchSuggestions = document.getElementById("search-suggestions");
+const searchBtn = document.querySelector(".search-bar button");
 
 const productDatabase = [
     { name: "Asus Vivobook 15 (Mới 100%)", image: "1.webp", price: "12.590.000 đ" },
@@ -11,13 +12,26 @@ const productDatabase = [
     { name: "Acer Nitro 5 Tiger", image: "4.webp", price: "19.900.000 đ" }
 ];
 
+function executeSearch(keyword) {
+    const allProducts = document.querySelectorAll(".product-item");
+    const lowerKeyword = keyword.toLowerCase().trim();
+    document.querySelectorAll(".brand-item").forEach(b => b.classList.remove("active"));
+
+    allProducts.forEach(product => {
+        const productName = product.querySelector("h3").innerText.toLowerCase();
+        if (productName.includes(lowerKeyword)) {
+            product.style.display = "flex"; 
+        } else {
+            product.style.display = "none"; 
+        }
+    });
+}
+
 searchInput.addEventListener("input", function() {
     const keyword = this.value.toLowerCase().trim();
     searchSuggestions.innerHTML = ""; 
-    
     if (keyword.length > 0) {
         const filteredProducts = productDatabase.filter(product => product.name.toLowerCase().includes(keyword));
-
         if (filteredProducts.length > 0) {
             searchSuggestions.style.display = "block"; 
             filteredProducts.forEach(product => {
@@ -26,6 +40,7 @@ searchInput.addEventListener("input", function() {
                 li.addEventListener("click", function() {
                     searchInput.value = product.name; 
                     searchSuggestions.style.display = "none"; 
+                    executeSearch(product.name); 
                 });
                 searchSuggestions.appendChild(li);
             });
@@ -33,7 +48,22 @@ searchInput.addEventListener("input", function() {
             searchSuggestions.style.display = "block";
             searchSuggestions.innerHTML = `<li style="justify-content:center; color:#888;">Không tìm thấy máy "${keyword}"</li>`;
         }
-    } else { searchSuggestions.style.display = "none"; }
+    } else { 
+        searchSuggestions.style.display = "none"; 
+        executeSearch(""); 
+    }
+});
+
+searchBtn.addEventListener("click", function() {
+    executeSearch(searchInput.value);
+    searchSuggestions.style.display = "none";
+});
+
+searchInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        executeSearch(searchInput.value);
+        searchSuggestions.style.display = "none";
+    }
 });
 
 document.addEventListener("click", function(e) {
@@ -50,14 +80,15 @@ document.querySelectorAll(".thumb").forEach(thumb => {
     });
 });
 
-/* ================= 3. LỌC DANH MỤC (MENU TRÁI) ================= */
+/* ================= 3. LỌC DANH MỤC & THƯƠNG HIỆU ================= */
 const allProducts = document.querySelectorAll(".product-item");
+
+// Lọc Menu trái
 document.querySelectorAll(".cat-link").forEach(link => {
     link.addEventListener("click", function(e) {
         e.preventDefault(); 
         const targetCategory = this.getAttribute("data-category");
         document.querySelectorAll(".brand-item").forEach(b => b.classList.remove("active"));
-        
         allProducts.forEach(product => {
             if (targetCategory === "all" || product.getAttribute("data-category") === targetCategory) {
                 product.style.display = "flex"; 
@@ -66,7 +97,7 @@ document.querySelectorAll(".cat-link").forEach(link => {
     });
 });
 
-/* ================= 4. LỌC THƯƠNG HIỆU ================= */
+// Lọc Hãng Logo
 const brandItems = document.querySelectorAll(".brand-item");
 brandItems.forEach(brand => {
     brand.addEventListener("click", function() {
@@ -87,7 +118,7 @@ brandItems.forEach(brand => {
     });
 });
 
-/* ================= 5. LỌC THEO GIÁ ================= */
+/* ================= 4. LỌC THEO GIÁ ================= */
 const sortSelect = document.getElementById("sort-price");
 const productGrid = document.getElementById("product-grid");
 
@@ -102,15 +133,18 @@ sortSelect.addEventListener("change", function() {
     productsArray.forEach(product => productGrid.appendChild(product));
 });
 
-/* ================= 6. HỆ THỐNG GIỎ HÀNG VÀ ĐẶT HÀNG THÔNG MINH ================= */
+/* ================= 5. HỆ THỐNG GIỎ HÀNG VÀ ĐẶT HÀNG ================= */
 const productModal = document.getElementById("productModal");
-const closeProductModalBtn = productModal.querySelector(".close-btn");
+const cartModal = document.getElementById("cartModal");
+const checkoutModal = document.getElementById("checkoutModal");
+const successModal = document.getElementById("successModal");
+
 const modalImg = document.getElementById("modal-img");
 const modalTitle = document.getElementById("modal-title");
 const modalPrice = document.getElementById("modal-price");
 const modalDesc = document.getElementById("modal-desc");
 
-// Mở cửa sổ xem chi tiết máy
+// Mở chi tiết máy
 document.querySelectorAll(".open-modal-trigger").forEach(trigger => {
     trigger.addEventListener("click", function(e) {
         e.preventDefault();
@@ -122,39 +156,29 @@ document.querySelectorAll(".open-modal-trigger").forEach(trigger => {
         productModal.style.display = "flex";
     });
 });
-closeProductModalBtn.onclick = function() { productModal.style.display = "none"; }
 
-// KHAI BÁO MẢNG LƯU TRỮ GIỎ HÀNG
 let cartArray = [];
 
-// Khi bấm Thêm vào Giỏ hàng
+// Thêm vào giỏ
 document.getElementById("confirm-add-cart").addEventListener("click", function() {
-    const item = {
-        name: modalTitle.innerText,
-        price: modalPrice.innerText,
-        image: modalImg.src
-    };
-    cartArray.push(item); 
+    const item = { name: modalTitle.innerText, price: modalPrice.innerText, image: modalImg.src };
+    cartArray.push(item);
     document.getElementById("cart-count").innerText = "(" + cartArray.length + ")";
-    
-    // Popup thông báo nhỏ thêm thành công
-    alert("Thêm vào giỏ hàng thành công!");
-    productModal.style.display = "none"; 
+    alert("Đã thêm thành công: " + item.name);
+    productModal.style.display = "none";
 });
 
-// Xử lý Cửa sổ Giỏ hàng
-const cartModal = document.getElementById("cartModal");
-const openCartBtn = document.getElementById("open-cart-btn");
+// Xem giỏ hàng
 const cartItemsContainer = document.getElementById("cart-items");
 const cartTotalEl = document.getElementById("cart-total");
 
-openCartBtn.addEventListener("click", function() {
-    renderCart(); 
+document.getElementById("open-cart-btn").addEventListener("click", function() {
+    renderCart();
     cartModal.style.display = "flex";
 });
 
 function renderCart() {
-    cartItemsContainer.innerHTML = ""; 
+    cartItemsContainer.innerHTML = "";
     let totalPrice = 0;
 
     if (cartArray.length === 0) {
@@ -183,22 +207,19 @@ function renderCart() {
 }
 
 window.removeFromCart = function(index) {
-    cartArray.splice(index, 1); 
+    cartArray.splice(index, 1);
     document.getElementById("cart-count").innerText = "(" + cartArray.length + ")";
-    renderCart(); 
+    renderCart();
 }
 
-// Xử lý Cửa sổ Đặt hàng và Thành Công
-const checkoutModal = document.getElementById("checkoutModal");
-const successModal = document.getElementById("successModal"); 
-
+// Form Thanh toán
 document.getElementById("btn-checkout-now").addEventListener("click", function() {
     if (cartArray.length === 0) {
-        alert("Giỏ hàng trống. Vui lòng thêm sản phẩm trước khi đặt hàng!");
+        alert("Giỏ hàng trống. Vui lòng thêm sản phẩm trước!");
         return;
     }
-    cartModal.style.display = "none"; 
-    checkoutModal.style.display = "flex"; 
+    cartModal.style.display = "none";
+    checkoutModal.style.display = "flex";
 });
 
 document.getElementById("btn-confirm-order").addEventListener("click", function() {
@@ -211,15 +232,11 @@ document.getElementById("btn-confirm-order").addEventListener("click", function(
         return;
     }
 
-    // Tạo lời chúc mừng có hồn, in đậm tên và số tiền
-    const successMsg = document.getElementById("success-message");
-    successMsg.innerHTML = `Cảm ơn <strong>${name.toUpperCase()}</strong> đã tin tưởng mua sắm.<br><br>Chúng tôi sẽ gọi xác nhận qua số <strong>${phone}</strong> để giao hàng tới địa chỉ <strong>${address}</strong>.<br><br>Tổng thanh toán: <span style="color:var(--price-red); font-weight:bold; font-size: 18px;">${cartTotalEl.innerText}</span>`;
-
-    // Ẩn cửa sổ thông tin, Hiện cửa sổ Thành công
+    document.getElementById("success-message").innerHTML = `Cảm ơn <strong>${name.toUpperCase()}</strong> đã tin tưởng mua sắm.<br><br>Chúng tôi sẽ gọi xác nhận qua số <strong>${phone}</strong> để giao hàng tới địa chỉ <strong>${address}</strong>.<br><br>Tổng thanh toán: <span style="color:var(--price-red); font-weight:bold; font-size: 18px;">${cartTotalEl.innerText}</span>`;
+    
     checkoutModal.style.display = "none";
     successModal.style.display = "flex";
 
-    // Reset giỏ hàng
     cartArray = [];
     document.getElementById("cart-count").innerText = "(0)";
     document.getElementById("cust-name").value = "";
@@ -227,9 +244,11 @@ document.getElementById("btn-confirm-order").addEventListener("click", function(
     document.getElementById("cust-address").value = "";
 });
 
-// Các nút Đóng cửa sổ
-document.getElementById("close-cart-btn").onclick = () => cartModal.style.display = "none";
-document.getElementById("close-checkout-btn").onclick = () => checkoutModal.style.display = "none";
+// Đóng các cửa sổ Popup
+const closeBtns = document.querySelectorAll(".close-btn");
+closeBtns[0].onclick = () => productModal.style.display = "none";
+closeBtns[1].onclick = () => cartModal.style.display = "none";
+closeBtns[2].onclick = () => checkoutModal.style.display = "none";
 document.getElementById("btn-continue-shopping").onclick = () => successModal.style.display = "none";
 
 window.addEventListener("click", function(e) {
@@ -237,56 +256,33 @@ window.addEventListener("click", function(e) {
     if (e.target == cartModal) cartModal.style.display = "none";
     if (e.target == checkoutModal) checkoutModal.style.display = "none";
     if (e.target == successModal) successModal.style.display = "none";
-});/* ================= 7. THÔNG BÁO MUA HÀNG ẢO (FOMO NOTIFICATION) ================= */
-const fakeSalePopup = document.getElementById("fake-sale-popup");
-const closeFakeSaleBtn = document.getElementById("close-fake-sale");
-const fakeSaleImg = document.getElementById("fake-sale-img");
-const fakeSaleName = document.getElementById("fake-sale-name");
-const fakeSaleProduct = document.getElementById("fake-sale-product");
-const fakeSaleTime = document.getElementById("fake-sale-time");
-
-// 1. Tạo kho dữ liệu khách hàng "ảo"
-const fakeNames = ["Anh Tuấn", "Chị Lan", "Anh Dũng", "Khách hàng ẩn danh", "Anh Hoàng", "Chị Mai", "Anh Nam", "Chị Thảo", "Anh Cường", "Chị Ngọc"];
-const fakeLocations = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Cần Thơ", "Hải Phòng", "Bình Dương", "Nghệ An", "Đồng Nai"];
-const fakeTimes = ["Vừa xong", "1 phút trước", "2 phút trước", "Vài giây trước"];
-
-function showFakeSale() {
-    // Lấy ngẫu nhiên Tên, Địa điểm, Thời gian
-    const randomName = fakeNames[Math.floor(Math.random() * fakeNames.length)];
-    const randomLocation = fakeLocations[Math.floor(Math.random() * fakeLocations.length)];
-    const randomTime = fakeTimes[Math.floor(Math.random() * fakeTimes.length)];
-    
-    // Lấy ngẫu nhiên 1 máy tính từ thư viện productDatabase (Đã khai báo ở tuốt trên cùng phần Tìm kiếm)
-    const randomProduct = productDatabase[Math.floor(Math.random() * productDatabase.length)];
-
-    // Bơm dữ liệu vào khung HTML
-    fakeSaleImg.src = randomProduct.image;
-    fakeSaleName.innerHTML = `<strong>${randomName}</strong> (${randomLocation})`;
-    fakeSaleProduct.innerText = randomProduct.name;
-    fakeSaleTime.innerText = randomTime;
-
-    // Trượt bảng thông báo vào màn hình
-    fakeSalePopup.classList.add("show");
-
-    // Cho nó tự động biến mất sau 5 giây (5000ms)
-    setTimeout(() => {
-        fakeSalePopup.classList.remove("show");
-    }, 5000);
-}
-
-// Tắt thông báo nếu khách chủ động bấm dấu X
-closeFakeSaleBtn.addEventListener("click", () => {
-    fakeSalePopup.classList.remove("show");
 });
 
-// 2. Chức năng hẹn giờ lặp lại (Random từ 8 giây đến 15 giây hiện 1 lần)
-function scheduleNextFakeSale() {
-    const randomDelay = Math.floor(Math.random() * (15000 - 8000 + 1)) + 8000;
-    setTimeout(() => {
-        showFakeSale();
-        scheduleNextFakeSale(); // Gọi lại chính nó để tạo vòng lặp vô tận
-    }, randomDelay);
+/* ================= 6. THÔNG BÁO MUA HÀNG ẢO FOMO ================= */
+const fakeSalePopup = document.getElementById("fake-sale-popup");
+const fakeNames = ["Anh Tuấn", "Chị Lan", "Anh Dũng", "Khách ẩn danh", "Anh Hoàng", "Chị Mai", "Anh Nam"];
+const fakeLocations = ["Hà Nội", "TP.HCM", "Đà Nẵng", "Bình Dương", "Hải Phòng"];
+const fakeTimes = ["Vừa xong", "1 phút trước", "Vài giây trước"];
+
+function showFakeSale() {
+    const randomProduct = productDatabase[Math.floor(Math.random() * productDatabase.length)];
+    
+    document.getElementById("fake-sale-img").src = randomProduct.image;
+    document.getElementById("fake-sale-name").innerHTML = `<strong>${fakeNames[Math.floor(Math.random() * fakeNames.length)]}</strong> (${fakeLocations[Math.floor(Math.random() * fakeLocations.length)]})`;
+    document.getElementById("fake-sale-product").innerText = randomProduct.name;
+    document.getElementById("fake-sale-time").innerText = fakeTimes[Math.floor(Math.random() * fakeTimes.length)];
+
+    fakeSalePopup.classList.add("show");
+    setTimeout(() => { fakeSalePopup.classList.remove("show"); }, 5000);
 }
 
-// Khởi động phát súng đầu tiên: Hiện thông báo ngay sau khi khách vào web 3 giây
+document.getElementById("close-fake-sale").addEventListener("click", () => { fakeSalePopup.classList.remove("show"); });
+
+function scheduleNextFakeSale() {
+    setTimeout(() => {
+        showFakeSale();
+        scheduleNextFakeSale();
+    }, Math.floor(Math.random() * (15000 - 8000 + 1)) + 8000);
+}
+
 setTimeout(scheduleNextFakeSale, 3000);
