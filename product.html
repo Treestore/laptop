@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - Tâm Đức Laptop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ================= GIAO DIỆN CHUNG ================= */
+        .product-detail-container { display: flex; gap: 40px; background: white; padding: 30px; border-radius: 12px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .pro-image { flex: 1; }
+        .pro-image img { width: 100%; border-radius: 10px; border: 1px solid #eee; }
+        .pro-info { flex: 1; }
+
+        /* ================= BẢNG THÔNG SỐ & NÚT BẤM ================= */
+        .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .specs-table th, .specs-table td { border: 1px solid #eee; padding: 12px; text-align: left; }
+        .specs-table th { background: #f9f9f9; width: 40%; }
+        .btn-cart { background: #ff9f00; color: white; border: none; padding: 15px; border-radius: 5px; cursor: pointer; flex: 1; font-weight: bold; }
+        .btn-buy-now { background: #d70018; color: white; border: none; padding: 15px; border-radius: 5px; cursor: pointer; flex: 1; font-weight: bold; }
+        .checkout-box { background: #fffcf5; border: 2px dashed #ff9f00; padding: 20px; border-radius: 10px; }
+        .checkout-box input, .checkout-box textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+
+        /* ================= BÌNH LUẬN FOMO ================= */
+        .fomo-comments-section { margin-top: 30px; text-align: left; background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #eee; }
+        .fomo-title { font-size: 18px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; margin-bottom: 20px; color: #333; }
+        .comment-item { display: flex; gap: 12px; margin-bottom: 20px; animation: slideDown 0.3s ease; }
+        .comment-avatar { width: 40px; height: 40px; background: #007bff; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; flex-shrink: 0; }
+        .comment-content { flex: 1; background: #f8f9fa; padding: 12px 15px; border-radius: 8px; border: 1px solid #f0f0f0; }
+        .comment-name { font-weight: bold; font-size: 14px; color: #333; margin-bottom: 5px; }
+        .verified-badge { color: #28a745; font-size: 12px; font-weight: normal; margin-left: 5px; }
+        .comment-stars { color: #ffc107; font-size: 11px; margin-bottom: 8px; }
+        .comment-text { font-size: 14px; color: #444; line-height: 1.5; margin-bottom: 5px; }
+        .comment-time { font-size: 12px; color: #999; }
+        .write-comment { display: flex; gap: 10px; margin-top: 15px; }
+        .write-comment input { flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+        .write-comment button { background: #ff9f00; color: white; border: none; padding: 0 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .write-comment button:hover { background: #e68a00; }
+
+        @media (max-width: 768px) { 
+            .product-detail-container { flex-direction: column; } 
+            .trust-badges { grid-template-columns: 1fr !important; }
+        }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-left">
+                <span><i class="fas fa-map-marker-alt"></i> Khu vực: <strong>Toàn Quốc</strong></span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fas fa-shield-alt"></i> Chính sách bảo hành</a>
+                <a href="#"><i class="fas fa-comment-dots"></i> Góp ý - Khiếu nại</a>
+                <a href="#"><i class="fas fa-tools"></i> Tra cứu sửa chữa</a>
+                <a href="#"><i class="fas fa-newspaper"></i> Tin công nghệ</a>
+            </div>
+        </div>
+    </div>
+        <div class="container header-top">
+            <div class="logo" style="cursor: pointer;" onclick="window.location.href='index.html'">
+                <i class="fas fa-laptop-code"></i> <span>Tâm Đức Laptop</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Bạn cần tìm máy gì? (Thử gõ 'mac')..." autocomplete="off">
+                <button><i class="fas fa-search"></i></button>
+                <ul id="search-suggestions" class="suggestions-list"></ul>
+            </div>
+
+            <div class="header-links">
+                <div class="header-item" id="open-cart-btn" style="cursor: pointer;">
+                    <i class="fas fa-shopping-cart"></i> <span>Giỏ hàng <b id="cart-count" style="color:var(--primary-orange)">(0)</b></span>
+                </div>
+                <div class="header-item"><i class="fas fa-headset"></i> <span>Liên hệ<br>trực tiếp</span></div>
+            </div>
+        </div>
+    </header>
+<div class="address-bar vip-address-bar">
+        <div class="marquee-container">
+            <ul class="vip-address-list">
+                <li class="vip-pill pill-blue"><div class="pill-icon"><i class="fas fa-map-marker-alt" style="color: white; font-size: 16px;"></i></div><span>Ninh Bình: <strong>0975.621.001</strong></span></li>
+                <li class="vip-pill pill-orange"><div class="pill-icon"><i class="fas fa-phone-alt" style="color: white; font-size: 16px;"></i></div><span>Hà Nội: <strong>0796.062.546</strong></span></li>
+                <li class="vip-pill pill-green"><div class="pill-icon"><i class="fas fa-truck" style="color: white; font-size: 16px;"></i></div><span>Giao hàng toàn quốc (Miễn phí)</span></li>
+                
+                <li class="vip-pill pill-blue"><div class="pill-icon"><i class="fas fa-map-marker-alt" style="color: white; font-size: 16px;"></i></div><span>Ninh Bình: <strong>0975.621.001</strong></span></li>
+                <li class="vip-pill pill-orange"><div class="pill-icon"><i class="fas fa-phone-alt" style="color: white; font-size: 16px;"></i></div><span>Hà Nội: <strong>0796.062.546</strong></span></li>
+                <li class="vip-pill pill-green"><div class="pill-icon"><i class="fas fa-truck" style="color: white; font-size: 16px;"></i></div><span>Giao hàng toàn quốc (Miễn phí)</span></li>
+            </ul>
+        </div>
+    </div>
+    <main class="container">
+        <div class="product-detail-container">
+            
+            <div class="pro-image">
+                <img id="detail-img" src="" alt="Sản phẩm Tâm Đức Laptop">
+                
+                <div class="fomo-comments-section">
+                    <h3 class="fomo-title"><i class="fas fa-star" style="color: #ff9f00;"></i> Đánh giá từ khách hàng (128)</h3>
+                    
+                    <div class="comment-list" id="comment-list">
+                        <div class="comment-item">
+                            <div class="comment-avatar">H</div>
+                            <div class="comment-content">
+                                <div class="comment-name">Hoàng Tuấn <span class="verified-badge"><i class="fas fa-check-circle"></i> Đã mua hàng</span></div>
+                                <div class="comment-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                <div class="comment-text">Máy đẹp keng như mới, shop đóng gói kỹ. Chơi game mượt không giật lag. 10 điểm cho Tâm Đức!</div>
+                                <div class="comment-time">2 giờ trước</div>
+                            </div>
+                        </div>
+                        <div class="comment-item">
+                            <div class="comment-avatar" style="background: #28a745;">L</div>
+                            <div class="comment-content">
+                                <div class="comment-name">Lê Thị Lan <span class="verified-badge"><i class="fas fa-check-circle"></i> Đã mua hàng</span></div>
+                                <div class="comment-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                <div class="comment-text">Shop tư vấn nhiệt tình, giao hàng hỏa tốc trong ngày luôn. Đang dùng thử thấy máy mát, pin trâu lắm.</div>
+                                <div class="comment-time">Hôm qua</div>
+                            </div>
+                        </div>
+                        <div class="comment-item">
+                            <div class="comment-avatar" style="background: #17a2b8;">D</div>
+                            <div class="comment-content">
+                                <div class="comment-name">Dũng Phan <span class="verified-badge"><i class="fas fa-check-circle"></i> Đã mua hàng</span></div>
+                                <div class="comment-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                <div class="comment-text">Vừa chốt con này xong, giá rẻ hơn thị trường mà ngon lành cành đào. Sẽ ủng hộ shop dài dài.</div>
+                                <div class="comment-time">3 ngày trước</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="write-comment">
+                        <input type="text" id="new-comment-text" placeholder="Viết đánh giá của bạn...">
+                        <button id="btn-send-comment">Gửi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pro-info">
+                <h1 id="detail-title">Đang tải...</h1>
+                <div id="detail-price" style="font-size: 28px; color: red; font-weight: bold; margin-bottom: 20px;">0 đ</div>
+                
+                <table class="specs-table">
+                    <tr><th>CPU</th><td id="detail-cpu"></td></tr>
+                    <tr><th>RAM & Ổ Cứng</th><td id="detail-ram"></td></tr>
+                    <tr><th>Card đồ họa</th><td id="detail-card"></td></tr>
+                    <tr><th>Màn hình</th><td id="detail-screen"></td></tr>
+                    <tr><th>Pin</th><td id="detail-battery"></td></tr>
+                </table>
+                
+                <div style="display:flex; gap:10px; margin-bottom:20px;">
+                    <button id="btn-add-cart" class="btn-cart"><i class="fas fa-cart-plus"></i> THÊM GIỎ HÀNG</button>
+                    <button onclick="document.getElementById('order-name').focus()" class="btn-buy-now"><i class="fas fa-bolt"></i> MUA NGAY</button>
+                </div>
+                
+                <div class="checkout-box">
+                    <h3><i class="fas fa-shipping-fast"></i> THÔNG TIN GIAO HÀNG</h3>
+                    <input type="text" id="order-name" placeholder="Họ tên người nhận">
+                    <input type="text" id="order-phone" placeholder="Số điện thoại">
+                    <textarea id="order-address" placeholder="Địa chỉ giao hàng chi tiết"></textarea>
+                    <button id="btn-confirm-order" class="btn-buy-now" style="width:100%"><i class="fas fa-check-circle"></i> XÁC NHẬN ĐẶT HÀNG</button>
+                </div>
+
+                <div class="trust-badges" style="margin-top: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #eee; display: flex; align-items: center; gap: 12px; font-size: 13px; color: #444;">
+                        <i class="fas fa-shield-alt" style="color: #28a745; font-size: 24px;"></i>
+                        <span><b>Bảo hành 12 tháng</b><br>Chính hãng trọn đời</span>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #eee; display: flex; align-items: center; gap: 12px; font-size: 13px; color: #444;">
+                        <i class="fas fa-exchange-alt" style="color: #ff9f00; font-size: 24px;"></i>
+                        <span><b>Lỗi 1 đổi 1</b><br>Trong vòng 7 ngày</span>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #eee; display: flex; align-items: center; gap: 12px; font-size: 13px; color: #444;">
+                        <i class="fas fa-truck" style="color: #17a2b8; font-size: 24px;"></i>
+                        <span><b>Giao hàng miễn phí</b><br>Tận nhà toàn quốc</span>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #eee; display: flex; align-items: center; gap: 12px; font-size: 13px; color: #444;">
+                        <i class="fas fa-credit-card" style="color: #d70018; font-size: 24px;"></i>
+                        <span><b>Trả góp 0%</b><br>Qua thẻ tín dụng</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="product-description" style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 40px; line-height: 1.8; color: #444;">
+            <h2 style="font-size: 22px; color: #333; border-bottom: 2px solid var(--primary-orange); padding-bottom: 10px; margin-bottom: 20px; display: inline-block;">Đặc điểm nổi bật của sản phẩm</h2>
+            
+            <p style="margin-bottom: 15px;">Sản phẩm mang đến hiệu năng mạnh mẽ, đáp ứng xuất sắc mọi nhu cầu từ học tập, làm việc văn phòng cho đến thiết kế đồ họa 2D và giải trí chơi game eSports. Với thiết kế mỏng nhẹ, hiện đại, đây chắc chắn là người bạn đồng hành lý tưởng của bạn mọi lúc mọi nơi.</p>
+            
+            <h4 style="font-size: 18px; margin: 20px 0 10px 0; color: #222;"><i class="fas fa-microchip" style="color: var(--primary-orange);"></i> Hiệu năng bức phá, đa nhiệm mượt mà</h4>
+            <p style="margin-bottom: 15px;">Được trang bị bộ vi xử lý thế hệ mới kết hợp cùng dung lượng RAM lớn, máy cho khả năng mở hàng chục tab Chrome, xử lý file Excel nặng hay edit video Capcut mà không hề có độ trễ. Ổ cứng SSD NVMe PCIe tốc độ cao giúp khởi động Win và vào ứng dụng chỉ trong tích tắc.</p>
+
+            <h4 style="font-size: 18px; margin: 20px 0 10px 0; color: #222;"><i class="fas fa-desktop" style="color: var(--primary-orange);"></i> Hình ảnh sắc nét, viền màn hình siêu mỏng</h4>
+            <p style="margin-bottom: 15px;">Trải nghiệm thị giác chìm đắm với tấm nền hiển thị góc rộng, độ phân giải sắc nét và công nghệ chống chói Anti-Glare giúp bảo vệ mắt khi làm việc trong thời gian dài. Màu sắc được tái tạo chân thực, sống động, cực kỳ phù hợp cho những ai đam mê xem phim Netflix hay làm hình ảnh.</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="16.jpg" alt="Mô tả laptop" style="max-width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.15);">
+                <p style="font-size: 13px; color: #888; font-style: italic; margin-top: 10px;">Thiết kế sang trọng, bền bỉ cùng năm tháng</p>
+            </div>
+            
+            <h4 style="font-size: 18px; margin: 20px 0 10px 0; color: #222;"><i class="fas fa-battery-full" style="color: var(--primary-orange);"></i> Thời lượng pin ấn tượng</h4>
+            <p>Viên pin dung lượng cao đi kèm công nghệ tiết kiệm điện năng thông minh cho phép bạn làm việc liên tục nhiều giờ liền tại quán cafe hay trên lớp học mà không cần phải mang theo cục sạc vướng víu.</p>
+        </div>
+
+    </main>
+
+    <footer><p>&copy; 2026 Bản quyền thuộc về Moi Đẹp Trai. Liên hệ: 0796062546.</p></footer>
+
+    <div id="orderSuccessModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; padding:30px; border-radius:15px; width:90%; max-width:400px; text-align:center;">
+            <h2 style="color:green; margin-bottom: 15px;"><i class="fas fa-check-circle"></i> ĐẶT HÀNG THÀNH CÔNG!</h2>
+            <div style="text-align:left; background:#f9f9f9; padding:15px; border-radius:10px; font-size: 15px;">
+                <p><b>Khách hàng:</b> <span id="res-name"></span></p>
+                <p><b>Điện thoại:</b> <span id="res-phone"></span></p>
+                <p><b>Địa chỉ:</b> <span id="res-address"></span></p>
+                <p><b>Sản phẩm:</b> <span id="res-product"></span></p>
+                <p style="margin-top: 10px; font-size: 18px;"><b>Tổng tiền:</b> <span id="res-total" style="color:red; font-weight:bold"></span></p>
+            </div>
+            <button onclick="location.href='index.html'" style="width: 100%; margin-top:20px; padding:15px; background:#28a745; color:white; font-weight: bold; border:none; border-radius:5px; cursor: pointer;">QUAY LẠI TRANG CHỦ</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. TẢI DỮ LIỆU TỪ BỘ NHỚ
+        const data = JSON.parse(localStorage.getItem("selectedProduct"));
+        if(!data) window.location.href="index.html";
+        
+        document.getElementById("detail-img").src = data.imgSrc;
+        document.getElementById("detail-title").innerText = data.title;
+        document.getElementById("detail-price").innerText = data.price;
+        
+        // Cập nhật thông số
+        document.getElementById("detail-cpu").innerText = data.cpu || "Đang cập nhật...";
+        document.getElementById("detail-ram").innerText = data.ram || "Đang cập nhật...";
+        document.getElementById("detail-card").innerText = data.vga || "Đang cập nhật...";
+        document.getElementById("detail-screen").innerText = data.screen || "Đang cập nhật...";
+        document.getElementById("detail-battery").innerText = data.battery || "Đang cập nhật...";
+
+        // 2. NÚT THÊM GIỎ HÀNG
+        document.getElementById("btn-add-cart").onclick = () => {
+            let cart = JSON.parse(localStorage.getItem("tmd_cart")) || [];
+            cart.push({name: data.title, price: data.price, image: data.imgSrc});
+            localStorage.setItem("tmd_cart", JSON.stringify(cart));
+            alert("Đã thêm vào giỏ hàng thành công!");
+        };
+
+        // 3. NÚT GỬI BÌNH LUẬN (Tạo hiệu ứng ảo)
+        const btnSendComment = document.getElementById("btn-send-comment");
+        if(btnSendComment) {
+            btnSendComment.onclick = function() {
+                const text = document.getElementById("new-comment-text").value.trim();
+                if(!text) return alert("Bạn vui lòng nhập nội dung đánh giá nhé!");
+                
+                const list = document.getElementById("comment-list");
+                const newDiv = document.createElement("div");
+                newDiv.className = "comment-item";
+                newDiv.innerHTML = `
+                    <div class="comment-avatar" style="background: #d70018;">B</div>
+                    <div class="comment-content">
+                        <div class="comment-name">Bạn <span class="verified-badge"><i class="fas fa-check-circle"></i> Vừa bình luận</span></div>
+                        <div class="comment-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="comment-text">${text}</div>
+                        <div class="comment-time">Vừa xong</div>
+                    </div>
+                `;
+                list.prepend(newDiv);
+                document.getElementById("new-comment-text").value = "";
+            };
+        }
+
+        // 4. XÁC NHẬN ĐẶT HÀNG
+        document.getElementById("btn-confirm-order").onclick = function() {
+            const n = document.getElementById("order-name").value.trim();
+            const p = document.getElementById("order-phone").value.trim();
+            const a = document.getElementById("order-address").value.trim();
+            if(!n || !p || !a) return alert("Vui lòng điền đầy đủ thông tin giao hàng!");
+
+            // Đổ dữ liệu vào bảng hóa đơn
+            document.getElementById("res-name").innerText = n;
+            document.getElementById("res-phone").innerText = p;
+            document.getElementById("res-address").innerText = a;
+            document.getElementById("res-product").innerText = data.title;
+            document.getElementById("res-total").innerText = data.price;
+
+            // Gửi tin nhắn Zalo
+            const msg = `🛒 ĐƠN MỚI\n👤 Khách: ${n}\n📞 SĐT: ${p}\n📍 ĐC: ${a}\n---\n📦 Máy: ${data.title}\n💰 Giá: ${data.price}`;
+            window.open(`https://zalo.me/0975621001?text=${encodeURIComponent(msg)}`, '_blank');
+            
+            // Hiện bảng thành công
+            document.getElementById("orderSuccessModal").style.display = "flex";
+        };
+    </script>
+</body>
+</html>

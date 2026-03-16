@@ -3,15 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laptop35 - uy tín tạo niềm tin</title>
+    <title>Tâm Đức Laptop - Uy tín tạo niềm tin</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="header">
+        <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-left">
+                <span><i class="fas fa-map-marker-alt"></i> Khu vực: <strong>Toàn Quốc</strong></span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#"><i class="fas fa-shield-alt"></i> Chính sách bảo hành</a>
+                <a href="#"><i class="fas fa-comment-dots"></i> Góp ý - Khiếu nại</a>
+                <a href="#"><i class="fas fa-tools"></i> Tra cứu sửa chữa</a>
+                <a href="#"><i class="fas fa-newspaper"></i> Tin công nghệ</a>
+            </div>
+        </div>
+    </div>
         <div class="container header-top">
-            <div class="logo"><i class="fas fa-laptop-code"></i> <span>laptop35</span></div>
+            <div class="logo" style="cursor: pointer;" onclick="window.location.href='index.html'">
+                <i class="fas fa-laptop-code"></i> <span>Tâm Đức Laptop</span>
+            </div>
             
             <div class="search-bar">
                 <input type="text" id="search-input" placeholder="Bạn cần tìm máy gì? (Thử gõ 'mac')..." autocomplete="off">
@@ -28,12 +43,16 @@
         </div>
     </header>
 
-    <div class="address-bar">
-        <div class="container">
-            <ul class="address-list">
-                <li><i class="fab fa-neos"></i> Hà Nội: <strong>0904.583.588</strong></li>
-                <li><i class="fab fa-neos"></i> HCM: <strong>0904.666.488</strong></li>
-                <li><i class="fas fa-truck"></i> Giao hàng toàn quốc</li>
+    <div class="address-bar vip-address-bar">
+        <div class="marquee-container">
+            <ul class="vip-address-list">
+                <li class="vip-pill pill-blue"><div class="pill-icon"><i class="fas fa-map-marker-alt" style="color: white; font-size: 16px;"></i></div><span>Ninh Bình: <strong>0975.621.001</strong></span></li>
+                <li class="vip-pill pill-orange"><div class="pill-icon"><i class="fas fa-phone-alt" style="color: white; font-size: 16px;"></i></div><span>Hà Nội: <strong>0796.062.546</strong></span></li>
+                <li class="vip-pill pill-green"><div class="pill-icon"><i class="fas fa-truck" style="color: white; font-size: 16px;"></i></div><span>Giao hàng toàn quốc (Miễn phí)</span></li>
+                
+                <li class="vip-pill pill-blue"><div class="pill-icon"><i class="fas fa-map-marker-alt" style="color: white; font-size: 16px;"></i></div><span>Ninh Bình: <strong>0975.621.001</strong></span></li>
+                <li class="vip-pill pill-orange"><div class="pill-icon"><i class="fas fa-phone-alt" style="color: white; font-size: 16px;"></i></div><span>Hà Nội: <strong>0796.062.546</strong></span></li>
+                <li class="vip-pill pill-green"><div class="pill-icon"><i class="fas fa-truck" style="color: white; font-size: 16px;"></i></div><span>Giao hàng toàn quốc (Miễn phí)</span></li>
             </ul>
         </div>
     </div>
@@ -49,16 +68,16 @@
                         <div class="submenu">
                             <div class="submenu-col">
                                 <h4>Theo Thương Hiệu</h4>
-                                <a href="#">Laptop Dell</a>
-                                <a href="#">Laptop Asus</a>
-                                <a href="#">Laptop HP</a>
-                                <a href="#">Laptop Lenovo</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="dell">Laptop Dell</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="asus">Laptop Asus</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="hp">Laptop HP</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="lenovo">Laptop Lenovo</a>
                             </div>
                             <div class="submenu-col">
                                 <h4>Theo Mức Giá</h4>
-                                <a href="#">Dưới 10 Triệu</a>
-                                <a href="#">Từ 10 - 15 Triệu</a>
-                                <a href="#">Trên 15 Triệu</a>
+                                <a href="#" class="sub-filter-link" data-type="price" data-min="0" data-max="10000000">Dưới 10 Triệu</a>
+                                <a href="#" class="sub-filter-link" data-type="price" data-min="10000000" data-max="15000000">Từ 10 - 15 Triệu</a>
+                                <a href="#" class="sub-filter-link" data-type="price" data-min="15000000" data-max="999999999">Trên 15 Triệu</a>
                             </div>
                             <div class="submenu-col">
                                 <h4>🔥 Mua Nhiều Nhất</h4>
@@ -76,10 +95,10 @@
                         <div class="submenu">
                             <div class="submenu-col">
                                 <h4>Theo Thương Hiệu</h4>
-                                <a href="#">Asus ROG / TUF</a>
-                                <a href="#">Acer Nitro</a>
-                                <a href="#">Lenovo Legion</a>
-                                <a href="#">Dell Alienware</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="asus">Asus ROG / TUF</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="acer">Acer Nitro</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="lenovo">Lenovo Legion</a>
+                                <a href="#" class="sub-filter-link" data-type="brand" data-val="dell">Dell Alienware</a>
                             </div>
                             <div class="submenu-col">
                                 <h4>🔥 Đang Giảm Giá</h4>
@@ -91,10 +110,10 @@
                             </div>
                         </div>
                     </li>
-
-                    <li class="has-submenu">
-                        <a href="#" class="cat-link" data-category="macbook">Macbook Cũ Giá Rẻ <i class="fas fa-caret-right"></i></a>
-                    </li>
+                    
+                    <li><a href="#" class="cat-link" data-category="phim-chuot">Combo phím chuột <i class="fas fa-caret-right"></i></a></li>
+                    <li><a href="#" class="cat-link" data-category="man-hinh">Màn Hình <i class="fas fa-caret-right"></i></a></li>
+                    <li><a href="#" class="cat-link" data-category="macbook">Macbook Cũ Giá Rẻ <i class="fas fa-caret-right"></i></a></li>
                     <li><a href="#" class="cat-link" data-category="all" style="color: var(--primary-orange); font-weight: bold;">Hiển thị tất cả sản phẩm <i class="fas fa-caret-right"></i></a></li>
                 </ul>
             </aside>
@@ -109,18 +128,18 @@
                     <div class="thumb" data-image="19.jpg">COMBO PHÍM CHUỘT</div>
                 </div>
             </div>
-
+            
             <aside class="right-info">
                 <div class="store-item"><p>Hỗ trợ mua hàng Zalo</p><a href="#" class="btn-zalo">Hà Nội: 0904.583.588</a></div>
                 <div class="store-item"><p>Bảo hành phần mềm</p><a href="#" class="btn-zalo">Trọn đời máy</a></div>
                 <div class="store-item"><p>Đổi trả miễn phí</p><a href="#" class="btn-zalo">Trong vòng 7 ngày</a></div>
             </aside>
-        </div>
-
+        </div> 
+        
         <div class="sub-banners">
-            <div class="sub-banner-item"><img src="15.png" alt="Sub 1"></div>
-            <div class="sub-banner-item"><img src="13.png" alt="Sub 2"></div>
-            <div class="sub-banner-item"><img src="12.jpg" alt="Sub 3"></div>
+            <div class="sub-banner-item"><img src="15.png" alt="Khuyến mãi 1"></div>
+            <div class="sub-banner-item"><img src="13.png" alt="Khuyến mãi 2"></div>
+            <div class="sub-banner-item"><img src="12.jpg" alt="Khuyến mãi 3"></div>
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid var(--primary-orange); padding-bottom: 10px;">
@@ -132,7 +151,7 @@
             <div class="brand-item" data-brand-target="asus"><img src="6.webp" alt="Asus"></div>
             <div class="brand-item" data-brand-target="hp"><img src="7.webp" alt="HP"></div>
             <div class="brand-item" data-brand-target="lenovo"><img src="8.webp" alt="Lenovo"></div>
-            <div class="brand-item" data-brand-target="apple"><img src="11.webp" alt="Apple"></div>
+            <div class="brand-item" data-brand-target="apple"><img src="OIP (8).webp" alt="MSI"></div>
             <div class="brand-item" data-brand-target="acer"><img src="10.png" alt="Acer"></div>
         </div>
 
@@ -146,161 +165,179 @@
 
         <div class="product-grid" id="product-grid">
             
-            <div class="product-item" data-category="van-phong" data-price="12590000" data-order="1" data-brand="asus">
+            <div class="product-item" data-category="van-phong" data-price="12590000" data-order="1" data-brand="asus"
+                 data-cpu="Intel Core i5-1235U" data-ram="8GB DDR4" data-storage="512GB SSD" data-battery="3 Cell">
                 <img src="1.webp" class="open-modal-trigger" alt="Asus">
                 <h3 class="open-modal-trigger">Asus Vivobook 15 (Mới 100%)</h3>
                 <div class="specs">• Intel Core i5-1235U<br>• RAM: 8GB DDR4<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">12.590.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="van-phong" data-price="12590000" data-order="1" data-brand="asus">
-                <img src="1.webp" class="open-modal-trigger" alt="Asus">
-                <h3 class="open-modal-trigger">Asus Vivobook 15 (Mới 100%)</h3>
-                <div class="specs">• Intel Core i5-1235U<br>• RAM: 8GB DDR4<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">12.590.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="van-phong" data-price="12590000" data-order="1" data-brand="asus">
-                <img src="1.webp" class="open-modal-trigger" alt="Asus">
-                <h3 class="open-modal-trigger">Asus Vivobook 15 (Mới 100%)</h3>
-                <div class="specs">• Intel Core i5-1235U<br>• RAM: 8GB DDR4<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">12.590.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="van-phong" data-price="12590000" data-order="1" data-brand="asus">
-                <img src="1.webp" class="open-modal-trigger" alt="Asus">
-                <h3 class="open-modal-trigger">Asus Vivobook 15 (Mới 100%)</h3>
-                <div class="specs">• Intel Core i5-1235U<br>• RAM: 8GB DDR4<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">12.590.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-
-            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
-                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
-                <h3 class="open-modal-trigger">Lenovo Thinkpad T490 (Cũ Đẹp)</h3>
-                <div class="specs">• Intel Core i5-8365U<br>• RAM: 16GB DDR4<br>• Ổ cứng: 256GB SSD</div>
-                <div class="price">7.200.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
-                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
-                <h3 class="open-modal-trigger">Lenovo Thinkpad T490 (Cũ Đẹp)</h3>
-                <div class="specs">• Intel Core i5-8365U<br>• RAM: 16GB DDR4<br>• Ổ cứng: 256GB SSD</div>
-                <div class="price">7.200.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
-                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
-                <h3 class="open-modal-trigger">Lenovo Thinkpad T490 (Cũ Đẹp)</h3>
-                <div class="specs">• Intel Core i5-8365U<br>• RAM: 16GB DDR4<br>• Ổ cứng: 256GB SSD</div>
-                <div class="price">7.200.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
-                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
-                <h3 class="open-modal-trigger">Lenovo Thinkpad T490 (Cũ Đẹp)</h3>
-                <div class="specs">• Intel Core i5-8365U<br>• RAM: 16GB DDR4<br>• Ổ cứng: 256GB SSD</div>
-                <div class="price">7.200.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-
-            <div class="product-item" data-category="macbook" data-price="17800000" data-order="3" data-brand="apple">
-                <img src="3.jpg" class="open-modal-trigger" alt="Macbook">
-                <h3 class="open-modal-trigger">Macbook Air M1 2020</h3>
-                <div class="specs">• Apple M1 Chip<br>• RAM: 8GB Unified<br>• Ổ cứng: 256GB SSD</div>
-                <div class="price">17.800.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="macbook" data-price="17800000" data-order="3" data-brand="apple">
-                <img src="3.jpg" class="open-modal-trigger" alt="Macbook">
-                <h3 class="open-modal-trigger">Macbook Air M1 2020</h3>
-                <div class="specs">• Apple M1 Chip<br>• RAM: 8GB Unified<br>• Ổ cứng: 256GB SSD</div>
-                <div class="price">17.800.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="macbook" data-price="17800000" data-order="3" data-brand="apple">
-                <img src="3.jpg" class="open-modal-trigger" alt="Macbook">
-                <h3 class="open-modal-trigger">Macbook Air M1 2020</h3>
-                <div class="specs">• Apple M1 Chip<br>• RAM: 8GB Unified<br>• Ổ cứng: 256GB SSD</div>
-                <div class="price">17.800.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-
-            <div class="product-item" data-category="gaming" data-price="16500000" data-order="4" data-brand="dell">
-                <img src="3.webp" class="open-modal-trigger" alt="Dell Gaming">
-                <h3 class="open-modal-trigger">Dell Gaming G15 5515</h3>
-                <div class="specs">• Ryzen 7 5800H<br>• RTX 3050Ti 4GB<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">16.500.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="gaming" data-price="16500000" data-order="4" data-brand="dell">
-                <img src="3.webp" class="open-modal-trigger" alt="Dell Gaming">
-                <h3 class="open-modal-trigger">Dell Gaming G15 5515</h3>
-                <div class="specs">• Ryzen 7 5800H<br>• RTX 3050Ti 4GB<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">16.500.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="gaming" data-price="16500000" data-order="4" data-brand="dell">
-                <img src="3.webp" class="open-modal-trigger" alt="Dell Gaming">
-                <h3 class="open-modal-trigger">Dell Gaming G15 5515</h3>
-                <div class="specs">• Ryzen 7 5800H<br>• RTX 3050Ti 4GB<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">16.500.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-
-            <div class="product-item" data-category="van-phong" data-price="14000000" data-order="5" data-brand="hp">
-                <img src="2.jpg" class="open-modal-trigger" alt="HP">
-                <h3 class="open-modal-trigger">HP Pavilion 15 (Đẹp Keng)</h3>
-                <div class="specs">• Intel Core i5-1135G7<br>• RAM: 8GB DDR4<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">14.000.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="van-phong" data-price="14000000" data-order="5" data-brand="hp">
-                <img src="2.jpg" class="open-modal-trigger" alt="HP">
-                <h3 class="open-modal-trigger">HP Pavilion 15 (Đẹp Keng)</h3>
-                <div class="specs">• Intel Core i5-1135G7<br>• RAM: 8GB DDR4<br>• Ổ cứng: 512GB SSD</div>
-                <div class="price">14.000.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-
-            <div class="product-item" data-category="gaming" data-price="19900000" data-order="6" data-brand="acer">
-                <img src="4.webp" class="open-modal-trigger" alt="Acer">
-                <h3 class="open-modal-trigger">Acer Nitro 5 Tiger</h3>
-                <div class="specs">• Core i5-12500H<br>• RTX 3050Ti 4GB<br>• Màn hình 144Hz</div>
-                <div class="price">19.900.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-            <div class="product-item" data-category="gaming" data-price="19900000" data-order="6" data-brand="acer">
-                <img src="4.webp" class="open-modal-trigger" alt="Acer">
-                <h3 class="open-modal-trigger">Acer Nitro 5 Tiger</h3>
-                <div class="specs">• Core i5-12500H<br>• RTX 3050Ti 4GB<br>• Màn hình 144Hz</div>
-                <div class="price">19.900.000 đ</div>
-                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
-            </div>
-
-        </div> </main>
-
-    <div class="floating-contact">
-        <div class="float-btn"><i class="fab fa-facebook-messenger" style="color: #0084ff; font-size: 24px;"></i> Chat Messenger</div>
-        <div class="float-btn"><i class="fab fa-neos" style="color: #0088cc; font-size: 24px;"></i> Chat Zalo</div>
-        <div class="float-btn phone"><i class="fas fa-phone-alt"></i> 0247.106.9999</div>
-    </div>
-
-    <div id="productModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <div class="modal-body">
-                <div class="modal-img-container"><img id="modal-img" src="" alt="Sản phẩm"></div>
-                <div class="modal-info">
-                    <h2 id="modal-title">Tên sản phẩm</h2>
-                    <div id="modal-price" class="price">Giá</div>
-                    <div id="modal-desc" class="desc">Thông số...</div>
-                    <button id="confirm-add-cart" class="btn-buy" style="margin-top: auto; padding: 15px; font-size: 16px;">
-                        <i class="fas fa-check"></i> XÁC NHẬN MUA HÀNG
-                    </button>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(45)</span></div>
+                    <div class="sold">Đã bán 128</div>
                 </div>
+                <div class="price">12.590.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
+                <img src="20.jpg" class="open-modal-trigger" alt="Lenovo">
+                <h3 class="open-modal-trigger">Laptop Lenovo Gaming Legion 5 15IRX10</h3>
+                <div class="specs">• Intel® Core™ i7-14700HX<br>• RAM: 24GB DDR5<br>• Ổ cứng: 512GB SSD PCIe®</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(112)</span></div>
+                    <div class="sold">Đã bán 350</div>
+                </div>
+                <div class="price">7.200.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
+                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
+                <h3 class="open-modal-trigger">Lenovo Thinkpad X1 Carbon Gen 8</h3>
+                <div class="specs">• Intel® Core™ i7-10510U<br>• RAM: 16GB DDR4<br>• Ổ cứng: 256GB SSD</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(112)</span></div>
+                    <div class="sold">Đã bán 350</div>
+                </div>
+                <div class="price">7.200.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
+                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
+                <h3 class="open-modal-trigger">Lenovo Thinkpad X1 Carbon Gen 7</h3>
+                <div class="specs">• Intel Core i7-8565U<br>• RAM: 16GB LPDDR3<br>• Ổ cứng: 256GB SSD</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(112)</span></div>
+                    <div class="sold">Đã bán 350</div>
+                </div>
+                <div class="price">7.200.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
+                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
+                <h3 class="open-modal-trigger">Lenovo ThinkPad X1 Carbon Gen 6</h3>
+                <div class="specs">• Intel® Core™ i7 8550U<br>• RAM: 16GB LPDDR3<br>• Ổ cứng: 256GB SSD</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(112)</span></div>
+                    <div class="sold">Đã bán 350</div>
+                </div>
+                <div class="price">7.200.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="van-phong" data-price="7200000" data-order="2" data-brand="lenovo">
+                <img src="2.jpg" class="open-modal-trigger" alt="Lenovo">
+                <h3 class="open-modal-trigger"> Lenovo ThinkPad X1 Carbon Gen 5</h3>
+                <div class="specs">• Intel Core i5-7300U<br>• RAM: 8GB LPDDR3<br>• Ổ cứng: 256GB SSD</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(112)</span></div>
+                    <div class="sold">Đã bán 350</div>
+                </div>
+                <div class="price">7.200.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="macbook" data-price="17800000" data-order="3" data-brand="apple">
+                <img src="21.webp" class="open-modal-trigger" alt="Macbook">
+                <h3 class="open-modal-trigger">Laptop MSI Modern 14 B5M 204VN</h3>
+                <div class="specs">• AMD Ryzen 5 5500U <br>• RAM: 8GB DDR4 <br>• Ổ cứng: 512GB SSD NVMe</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(89)</span></div>
+                    <div class="sold">Đã bán 215</div>
+                </div>
+                <div class="price">17.800.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="macbook" data-price="17800000" data-order="3" data-brand="apple">
+                <img src="22.webp" class="open-modal-trigger" alt="Macbook">
+                <h3 class="open-modal-trigger">Laptop MSI Gaming Thin 15 B13UC</h3>
+                <div class="specs">• NVIDIA GeForce RTX 3050<br>• Intel Core i5-13420H <br>• Ổ cứng: 512GB PCIE</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(89)</span></div>
+                    <div class="sold">Đã bán 215</div>
+                </div>
+                <div class="price">17.800.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="gaming" data-price="16500000" data-order="4" data-brand="dell">
+                <img src="3.webp" class="open-modal-trigger" alt="Dell Gaming">
+                <h3 class="open-modal-trigger">Dell Gaming G15 5515</h3>
+                <div class="specs">• Ryzen 7 5800H<br>• RTX 3050Ti 4GB<br>• Ổ cứng: 512GB SSD</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(24)</span></div>
+                    <div class="sold">Đã bán 56</div>
+                </div>
+                <div class="price">16.500.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="van-phong" data-price="14000000" data-order="5" data-brand="hp">
+                <img src="2.jpg" class="open-modal-trigger" alt="HP">
+                <h3 class="open-modal-trigger">HP Pavilion 15 (Đẹp Keng)</h3>
+                <div class="specs">• Intel Core i5-1135G7<br>• RAM: 8GB DDR4<br>• Ổ cứng: 512GB SSD</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(67)</span></div>
+                    <div class="sold">Đã bán 142</div>
+                </div>
+                <div class="price">14.000.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+            <div class="product-item" data-category="gaming" data-price="19900000" data-order="6" data-brand="acer">
+                <img src="4.webp" class="open-modal-trigger" alt="Acer">
+                <h3 class="open-modal-trigger">Acer Nitro 5 Tiger</h3>
+                <div class="specs">• Core i5-12500H<br>• RTX 3050Ti 4GB<br>• Màn hình 144Hz</div>
+                <div class="rating-sold">
+                    <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(15)</span></div>
+                    <div class="sold">Đã bán 38</div>
+                </div>
+                <div class="price">19.900.000 đ</div>
+                <button class="btn-buy open-modal-trigger"><i class="fas fa-shopping-cart"></i> CHỌN MUA</button>
+            </div>
+
+        </div> 
+        
+        <div class="banner-container" style="margin-top: 40px; margin-bottom: 20px;">
+            <div class="banner-item">
+                <video autoplay loop muted playsinline><source src="1.mp4" type="video/mp4"></video>
+            </div>
+            <div class="banner-item">
+                <video autoplay loop muted playsinline><source src="2.mp4" type="video/mp4"></video>
+            </div>
+            <div class="banner-item">
+                <video autoplay loop muted playsinline><source src="3.mp4" type="video/mp4"></video>
             </div>
         </div>
+    </main> 
+
+    <div class="container" style="margin-bottom: 30px;">
+        <div class="email-newsletter">
+            <div class="newsletter-text">
+                <h3><i class="fas fa-envelope-open-text"></i> Đăng Ký Nhận Báo Giá & Khuyến Mãi</h3>
+                <p>Nhập email của bạn để Tâm Đức Laptop gửi ngay các mã giảm giá sốc và danh sách máy thanh lý mới nhất nhé!</p>
+            </div>
+            <div class="newsletter-form">
+                <input type="email" id="sub-email" placeholder="Nhập địa chỉ email của bạn..." autocomplete="off">
+                <button id="btn-subscribe">GỬI CHO TÔI</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-contact">
+        <a href="https://m.me/laptoptamduc" target="_blank" class="float-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Facebook_Messenger_logo_2020.svg" alt="Messenger" class="real-icon"> 
+            Chat Messenger
+        </a>
+        <a href="https://zalo.me/0975621001" target="_blank" class="float-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo" class="real-icon"> 
+            Chat Zalo
+        </a>
+        <a href="tel:0975621001" class="float-btn phone">
+            <i class="fas fa-phone-alt"></i> 0975621001
+        </a>
     </div>
 
     <div id="cartModal" class="modal">
@@ -319,7 +356,7 @@
             </button>
         </div>
     </div>
-
+    
     <div id="checkoutModal" class="modal">
         <div class="modal-content" style="max-width: 400px; padding: 30px;">
             <span class="close-btn" id="close-checkout-btn">&times;</span>
@@ -334,19 +371,31 @@
             </div>
         </div>
     </div>
-<div id="successModal" class="modal">
-        <div class="modal-content" style="max-width: 400px; padding: 40px 30px; text-align: center; border-top: 5px solid #28a745;">
-            <div class="success-icon">
-                <i class="fas fa-check-circle"></i>
+
+    <div id="cartSuccessModal" class="modal" style="background: rgba(0,0,0,0.8); z-index: 9999;">
+        <div class="modal-content" style="max-width: 500px; padding: 0; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <div style="background: #28a745; color: white; padding: 20px; text-align: center;">
+                <i class="fas fa-check-circle" style="font-size: 40px; margin-bottom: 10px;"></i>
+                <h2 style="margin:0">ĐẶT HÀNG THÀNH CÔNG!</h2>
             </div>
-            <h2 style="color: #28a745; margin-bottom: 15px; font-size: 24px;">Đặt Hàng Thành Công!</h2>
-            <p id="success-message" style="color: #555; line-height: 1.6; margin-bottom: 25px; font-size: 15px;">
-                </p>
-            <button id="btn-continue-shopping" class="btn-buy" style="background-color: #28a745; padding: 12px 20px; font-size: 15px; border-radius: 30px;">
-                <i class="fas fa-shopping-bag"></i> TIẾP TỤC MUA SẮM
-            </button>
+            <div style="padding: 25px; line-height: 1.8;">
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+                    <div style="display: flex; justify-content: space-between;"><strong>Khách hàng:</strong> <span id="cart-res-name"></span></div>
+                    <div style="display: flex; justify-content: space-between;"><strong>Số điện thoại:</strong> <span id="cart-res-phone"></span></div>
+                    <div style="display: flex; justify-content: space-between;"><strong>Địa chỉ:</strong> <span id="cart-res-address"></span></div>
+                    <hr style="border: 0; border-top: 1px dashed #ccc; margin: 10px 0;">
+                    <div id="cart-res-list" style="font-size: 13px; color: #666;"></div>
+                    <div style="display: flex; justify-content: space-between; color: #d70018; font-size: 18px; margin-top: 10px;">
+                        <strong>Tổng cộng:</strong> <span id="cart-res-total" style="font-weight: bold;"></span>
+                    </div>
+                </div>
+                <button onclick="location.reload()" style="width: 100%; background: #28a745; color: white; border: none; padding: 15px; border-radius: 8px; margin-top: 20px; font-weight: bold; cursor: pointer;">
+                    HOÀN TẤT & TIẾP TỤC MUA SẮM
+                </button>
+            </div>
         </div>
     </div>
+
     <div id="fake-sale-popup" class="fake-sale-popup">
         <img id="fake-sale-img" src="" alt="Product">
         <div class="fake-sale-info">
@@ -356,7 +405,8 @@
         </div>
         <span class="fake-sale-close" id="close-fake-sale">&times;</span>
     </div>
-    <footer><p>&copy; 2026 Bản quyền thuộc về Bạn. Thiết kế chuẩn E-commerce.</p></footer>
+
+    <footer><p>&copy; 2026 Bản quyền thuộc về Moi Đẹp Trai. Liên hệ: 0796062546.</p></footer>
 
     <script src="script.js"></script>
 </body>

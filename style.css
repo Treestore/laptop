@@ -1,22 +1,84 @@
-/* ================= RESET & CƠ BẢN ================= */
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
-body { background-color: #f4f4f4; color: #333; }
+/* =======================================================================
+    TÂM ĐỨC LAPTOP - STYLESHEET CHUẨN MỰC
+======================================================================= */
+
+/* ================= 1. RESET & BIẾN MÀU ================= */
+:root { 
+    --primary-orange: #ff8c00; 
+    --header-bg: #111111; 
+    --border-color: #e0e0e0; 
+    --price-red: #d70018; 
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Arial, sans-serif; 
+}
+
+body { 
+    background-color: #f4f6f8; /* Màu nền dự phòng ổn định */
+    background-image: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); 
+    background-attachment: fixed; /* Giữ nền cố định */
+    background-size: cover; /* Ép nền phủ kín màn hình, chống lỗi trên iPhone */
+    color: #333;
+}
+
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
-:root { --primary-orange: #ff8c00; --header-bg: #111111; --border-color: #e0e0e0; --price-red: #d70018; }
-
-/* ================= HEADER & TÌM KIẾM ================= */
-.header { background-color: var(--header-bg); color: white; padding: 10px 0; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
+
+
+/* ================= 2. HEADER & TÌM KIẾM ================= */
+/* ================= TOP BAR TIỆN ÍCH ================= */
+.top-bar { 
+    background-color: #f8f9fa; /* Màu xám nhạt */
+    border-bottom: 1px solid #eee; 
+    font-size: 13px; 
+    color: #555; 
+    padding: 6px 0; 
+}
+.top-bar-content { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+.top-bar-left span { 
+    display: flex; 
+    align-items: center; 
+    gap: 5px; 
+    cursor: pointer; 
+    transition: 0.2s;
+}
+.top-bar-left span:hover { color: var(--primary-orange); }
+.top-bar-right { 
+    display: flex; 
+    gap: 20px; 
+}
+.top-bar-right a { 
+    display: flex; 
+    align-items: center; 
+    gap: 6px; 
+    transition: color 0.2s; 
+}
+.top-bar-right a:hover { color: var(--primary-orange); }
+
+/* Ẩn thanh này trên điện thoại cho đỡ tốn diện tích màn hình */
+@media screen and (max-width: 768px) {
+    .top-bar { display: none; } 
+}
+.header { background-color: var(--header-bg); color: white; padding: 10px 0; border-bottom: 2px solid var(--primary-orange); }
 .header-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.logo { font-size: 28px; font-weight: bold; color: var(--primary-orange); display: flex; align-items: center; gap: 5px; }
+.logo { font-size: 28px; font-weight: bold; color: var(--primary-orange); display: flex; align-items: center; gap: 8px; text-transform: uppercase; cursor: pointer; }
 
 .search-bar { flex: 1; display: flex; max-width: 450px; position: relative; }
-.search-bar input { width: 100%; padding: 10px 15px; border: none; border-radius: 20px 0 0 20px; outline: none; font-size: 14px;}
-.search-bar button { background-color: var(--primary-orange); border: none; padding: 10px 20px; border-radius: 0 20px 20px 0; cursor: pointer; color: black; font-weight: bold; font-size: 16px;}
+.search-bar input { width: 100%; padding: 10px 15px; border: none; border-radius: 20px 0 0 20px; outline: none; font-size: 14px; }
+.search-bar button { background-color: var(--primary-orange); border: none; padding: 10px 20px; border-radius: 0 20px 20px 0; cursor: pointer; color: black; font-weight: bold; font-size: 16px; transition: 0.2s; }
+.search-bar button:hover { background-color: #e67e00; }
 
 .suggestions-list { position: absolute; top: 100%; left: 0; width: 100%; background: white; border-radius: 0 0 10px 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); max-height: 300px; overflow-y: auto; z-index: 9999; display: none; margin-top: 5px; }
-.suggestions-list li { padding: 10px 15px; cursor: pointer; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 15px; transition: background 0.2s; color: #333;}
+.suggestions-list li { padding: 10px 15px; cursor: pointer; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 15px; transition: background 0.2s; color: #333; }
 .suggestions-list li:hover { background-color: #fff3e0; }
 .suggestions-list li img { width: 45px; height: 45px; object-fit: contain; }
 .suggest-info { display: flex; flex-direction: column; }
@@ -24,41 +86,60 @@ ul { list-style: none; }
 .suggest-price { font-size: 14px; font-weight: bold; color: var(--price-red); }
 
 .header-links { display: flex; gap: 20px; font-size: 13px; }
-.header-item { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.header-item { display: flex; align-items: center; gap: 5px; cursor: pointer; transition: 0.2s; }
+.header-item:hover { color: var(--primary-orange); }
 .header-item i { color: var(--primary-orange); font-size: 20px; }
-.address-bar { background-color: white; padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 13px; }
-.address-list { display: flex; gap: 15px; justify-content: center; }
-.address-list li { border: 1px solid #ccc; padding: 5px 10px; border-radius: 20px; display: flex; align-items: center; gap: 5px; color: #555; }
-.address-list li i { color: #0088cc; }
 
-/* ================= BỐ CỤC HERO & MEGA MENU ================= */
+
+/* ================= 3. THANH ĐỊA CHỈ VIP (MARQUEE) ================= */
+.vip-address-bar { background: #ffffff; padding: 15px 0; border-bottom: 2px solid #eee; position: relative; overflow: hidden; }
+.marquee-container { width: 100%; overflow: hidden; white-space: nowrap; }
+.vip-address-list { display: inline-flex; gap: 30px; padding: 0 15px; animation: marquee-vip 20s linear infinite; }
+.vip-address-list:hover { animation-play-state: paused; }
+
+.vip-pill { display: flex; align-items: center; padding: 6px 25px 6px 8px; border-radius: 50px; color: white; font-size: 15px; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; border: 2px solid rgba(255, 255, 255, 0.4); }
+.vip-pill span strong { font-size: 17px; letter-spacing: 0.5px; }
+.vip-pill:hover { transform: translateY(-3px); }
+.pill-icon { width: 36px; height: 36px; background: rgba(255, 255, 255, 0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 18px; box-shadow: inset 0 0 8px rgba(255,255,255,0.3); }
+
+.pill-blue { background: linear-gradient(135deg, #00d2ff, #3a7bd5); box-shadow: 0 5px 15px rgba(58, 123, 213, 0.4); }
+.pill-blue:hover { box-shadow: 0 8px 20px rgba(58, 123, 213, 0.6); }
+.pill-orange { background: linear-gradient(135deg, #ff9966, #ff5e62); box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4); }
+.pill-orange:hover { box-shadow: 0 8px 20px rgba(255, 94, 98, 0.6); }
+.pill-green { background: linear-gradient(135deg, #56ab2f, #a8e063); box-shadow: 0 5px 15px rgba(86, 171, 47, 0.4); }
+.pill-green:hover { box-shadow: 0 8px 20px rgba(86, 171, 47, 0.6); }
+
+@keyframes marquee-vip { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+
+/* ================= 4. HERO BỐ CỤC CHÍNH ================= */
 .hero-section { display: flex; gap: 15px; margin-top: 15px; }
-.sidebar { width: 250px; background: white; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.sidebar { width: 250px; background: white; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 5px; overflow: hidden; }
 .sidebar-title { background: var(--primary-orange); color: black; font-weight: bold; padding: 12px 15px; display: flex; align-items: center; gap: 10px; }
 .sidebar-menu li { border-bottom: 1px dashed var(--border-color); position: relative; }
 .sidebar-menu li a.cat-link { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; font-size: 14px; transition: 0.2s; }
 .sidebar-menu li a.cat-link:hover { background-color: #f9f9f9; color: var(--primary-orange); }
 
-/* Menu bay ra */
 .submenu { position: absolute; left: 100%; top: 0; width: 500px; background: white; border: 1px solid var(--border-color); box-shadow: 3px 3px 15px rgba(0,0,0,0.15); z-index: 1000; padding: 20px; display: none; gap: 20px; border-radius: 0 5px 5px 0; }
 .sidebar-menu li.has-submenu:hover .submenu { display: flex; animation: slideIn 0.3s ease; }
 @keyframes slideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
 .submenu-col { flex: 1; }
 .submenu-col h4 { border-bottom: 2px solid #f4f4f4; padding-bottom: 8px; margin-bottom: 10px; color: #333; font-size: 14px; text-transform: uppercase; }
 .submenu-col a { display: block !important; padding: 8px 0 !important; color: #555 !important; font-size: 13px !important; transition: all 0.2s !important; border: none !important; }
 .submenu-col a:hover { color: var(--primary-orange) !important; padding-left: 5px !important; }
+
 .submenu-product { text-align: center; border: 1px solid #eee; padding: 10px; border-radius: 5px; transition: 0.3s; cursor: pointer; }
 .submenu-product:hover { border-color: var(--primary-orange); }
 .submenu-product img { width: 100%; height: 80px; object-fit: contain; margin-bottom: 5px; }
 .submenu-product p { font-size: 13px; color: #333; margin: 5px 0; font-weight: bold; }
 .submenu-product span { font-size: 14px; font-weight: bold; color: var(--price-red); }
 
-/* Banner */
 .main-banner { flex: 1; display: flex; flex-direction: column; gap: 10px; }
 .big-banner { background: black; border-radius: 5px; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 320px; }
 .big-banner img { width: 100%; height: 100%; object-fit: cover; }
 .banner-thumbnails { display: flex; gap: 5px; text-align: center; }
-.thumb { flex: 1; padding: 10px; background: white; border-bottom: 3px solid transparent; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s;}
+.thumb { flex: 1; padding: 10px; background: white; border-bottom: 3px solid transparent; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s; border-radius: 5px; }
 .thumb.active, .thumb:hover { border-bottom-color: var(--primary-orange); color: var(--primary-orange); }
 
 .right-info { width: 220px; flex-shrink: 0; background: white; border: 1px solid var(--primary-orange); border-radius: 5px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
@@ -66,21 +147,30 @@ ul { list-style: none; }
 .store-item p { font-size: 13px; font-weight: bold; margin-bottom: 5px; }
 .store-item .btn-zalo { display: inline-block; background-color: var(--primary-orange); color: white; padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; width: 100%; }
 
+/* ================= 5. BANNER PHỤ & VIDEO ================= */
 .sub-banners { display: flex; gap: 15px; margin-top: 15px; }
 .sub-banner-item { flex: 1; height: 120px; background: white; border-radius: 5px; overflow: hidden; }
 .sub-banner-item img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ================= LƯỚI LOGO THƯƠNG HIỆU & LỌC GIÁ ================= */
-.brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+.banner-container { display: flex; justify-content: space-between; gap: 15px; width: 100%; margin-top: 40px; margin-bottom: 20px; }
+.banner-item { flex: 1; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; }
+.banner-item video, .sub-banner-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+
+/* ================= 6. LƯỚI LOGO THƯƠNG HIỆU ================= */
+.brand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px; }
 .brand-item { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; display: flex; align-items: center; justify-content: center; transition: 0.3s; cursor: pointer; }
 .brand-item img { max-width: 100%; height: 50px; object-fit: contain; filter: grayscale(100%); transition: 0.3s; }
 .brand-item:hover, .brand-item.active { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-color: var(--primary-orange); }
 .brand-item:hover img, .brand-item.active img { filter: grayscale(0%); }
 
+.sort-box { text-align: right; margin-bottom: 15px; }
 .sort-select { padding: 8px 15px; border: 1px solid var(--border-color); border-radius: 5px; outline: none; cursor: pointer; font-size: 14px; background: white; }
 .sort-select:focus { border-color: var(--primary-orange); }
 
-/* ================= LƯỚI SẢN PHẨM ================= */
+
+/* ================= 7. LƯỚI SẢN PHẨM ================= */
+.section-title { font-size: 20px; font-weight: bold; color: #333; margin: 0; padding: 0; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 15px; margin-bottom: 50px; }
 .product-item { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; text-align: center; transition: all 0.3s ease; display: flex; flex-direction: column; }
 .product-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-color: var(--primary-orange); }
@@ -91,168 +181,107 @@ ul { list-style: none; }
 .btn-buy { display: block; background-color: var(--primary-orange); color: white; padding: 10px; border-radius: 5px; font-weight: bold; cursor: pointer; border: none; width: 100%; font-size: 14px; transition: background 0.2s; }
 .btn-buy:hover { background-color: #e67e00; }
 
-/* ================= NÚT NỔI LIÊN HỆ ================= */
+.rating-sold { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; padding: 0 5px; }
+.rating { color: #ffce3d; display: flex; align-items: center; gap: 2px; }
+.rating span { color: #888; margin-left: 4px; }
+.sold { color: #555; font-size: 12px; }
+
+
+/* ================= 8. FORM ĐĂNG KÝ & FOOTER ================= */
+.email-newsletter { background: var(--header-bg); color: white; padding: 35px 40px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border-bottom: 4px solid var(--primary-orange); margin-bottom: 30px; }
+.newsletter-text { flex: 1; }
+.newsletter-text h3 { color: var(--primary-orange); margin-bottom: 10px; font-size: 22px; }
+.newsletter-text p { color: #ccc; font-size: 14px; line-height: 1.5; }
+.newsletter-form { display: flex; width: 45%; height: 50px; }
+.newsletter-form input { flex: 1; padding: 0 20px; border: none; border-radius: 8px 0 0 8px; outline: none; font-size: 15px; }
+.newsletter-form button { background: var(--primary-orange); border: none; padding: 0 25px; color: black; font-weight: bold; font-size: 15px; border-radius: 0 8px 8px 0; cursor: pointer; transition: 0.2s; }
+.newsletter-form button:hover { background: #e67e00; }
+
+footer { background: var(--header-bg); color: white; text-align: center; padding: 20px; font-size: 14px; margin-top: 20px; }
+
+
+/* ================= 9. NÚT NỔI LIÊN HỆ ================= */
 .floating-contact { position: fixed; bottom: 20px; left: 20px; display: flex; flex-direction: column; gap: 15px; z-index: 1000; }
 .float-btn { display: flex; align-items: center; gap: 10px; background: white; padding: 10px 15px; border-radius: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); font-weight: bold; font-size: 13px; cursor: pointer; transition: 0.2s; }
 .float-btn:hover { transform: translateY(-3px); }
 .float-btn.phone { color: var(--primary-orange); }
+.real-icon { width: 28px; height: 28px; object-fit: contain; }
 
-/* ================= MODAL CỬA SỔ NỔI ================= */
-.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
-.modal-content { background-color: white; border-radius: 10px; width: 90%; max-width: 700px; padding: 25px; position: relative; animation: fadeIn 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+
+/* ================= 10. MODAL & POPUP HỆ THỐNG ================= */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+.modal-content { background-color: white; border-radius: 10px; width: 90%; max-width: 600px; padding: 25px; position: relative; animation: fadeIn 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-.close-btn { position: absolute; top: 10px; right: 15px; font-size: 28px; font-weight: bold; cursor: pointer; color: #888; }
+.close-btn { position: absolute; top: 10px; right: 15px; font-size: 28px; font-weight: bold; cursor: pointer; color: #888; z-index: 99; }
 .close-btn:hover { color: red; }
-.modal-body { display: flex; gap: 20px; }
-.modal-img-container { width: 45%; }
-.modal-img-container img { width: 100%; border: 1px solid var(--border-color); border-radius: 8px; }
-.modal-info { width: 55%; display: flex; flex-direction: column; }
-.modal-info h2 { font-size: 20px; color: #333; margin-top: 0; margin-bottom: 10px; }
-.modal-info .price { color: var(--price-red); font-size: 24px; font-weight: bold; margin-bottom: 15px; }
-.modal-info .desc { font-size: 14px; line-height: 1.6; color: #444; margin-bottom: 20px; background: #f8f9fa; padding: 10px; border-radius: 5px; }
+.modal input, .modal textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
 
-footer { background: var(--header-bg); color: white; text-align: center; padding: 20px; font-size: 14px; margin-top: 20px; }
-/* ================= HIỆU ỨNG ĐẶT HÀNG THÀNH CÔNG ================= */
-.success-icon i {
-    font-size: 70px;
-    color: #28a745;
-    margin-bottom: 15px;
-    /* Hiệu ứng nảy lên như kẹo cao su */
-    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
+/* Modal Thành Công */
+.success-icon i { font-size: 70px; color: #28a745; margin-bottom: 15px; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes popIn { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-@keyframes popIn {
-    0% { transform: scale(0); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-#btn-continue-shopping:hover {
-    background-color: #218838 !important;
-    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
-}/* ================= HIỆU ỨNG MUA HÀNG ẢO FOMO ================= */
-.fake-sale-popup {
-    position: fixed;
-    bottom: 20px;
-    right: -400px; /* Giấu nó ở tít ngoài lề phải */
-    width: 320px;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
-    border-left: 5px solid var(--primary-orange);
-    display: flex;
-    align-items: center;
-    padding: 15px;
-    z-index: 9999;
-    /* Hiệu ứng trượt nảy như lò xo */
-    transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-}
-
-/* Class này được JS thêm vào để trượt popup ra màn hình */
-.fake-sale-popup.show {
-    right: 20px; 
-}
-
-.fake-sale-popup img {
-    width: 50px;
-    height: 50px;
-    object-fit: contain;
-    margin-right: 15px;
-    border: 1px solid #eee;
-    border-radius: 50%;
-    padding: 3px;
-}
-
-.fake-sale-info {
-    flex: 1;
-    font-size: 13px;
-    color: #333;
-    line-height: 1.5;
-}
-
+/* Fomo Khách Mua Hàng */
+.fake-sale-popup { position: fixed; bottom: 20px; right: -400px; width: 320px; background: #fff; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.2); border-left: 5px solid var(--primary-orange); display: flex; align-items: center; padding: 15px; z-index: 9999; transition: right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.fake-sale-popup.show { right: 20px; }
+.fake-sale-popup img { width: 50px; height: 50px; object-fit: contain; margin-right: 15px; border: 1px solid #eee; border-radius: 50%; padding: 3px; }
+.fake-sale-info { flex: 1; font-size: 13px; color: #333; line-height: 1.5; }
 .fake-sale-info p { margin: 0; }
 .fake-sale-info span { font-weight: bold; color: #155724; background: #d4edda; padding: 2px 5px; border-radius: 3px;}
 .fake-sale-info small { color: #888; font-size: 11px; font-style: italic; }
-
-.fake-sale-close {
-    position: absolute;
-    top: 5px;
-    right: 10px;
-    cursor: pointer;
-    color: #aaa;
-    font-size: 20px;
-    font-weight: bold;
-}
+.fake-sale-close { position: absolute; top: 5px; right: 10px; cursor: pointer; color: #aaa; font-size: 20px; font-weight: bold; }
 .fake-sale-close:hover { color: red; }
-/* ================= TỐI ƯU GIAO DIỆN ĐIỆN THOẠI (RESPONSIVE) ================= */
 
+
+/* ================= 11. TỐI ƯU ĐIỆN THOẠI (RESPONSIVE TOÀN DIỆN) ================= */
 @media screen and (max-width: 768px) {
-    /* 1. Header & Tìm kiếm: Đẩy xuống thành các hàng dọc */
-    .header-top {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 15px;
-    }
+    .header-top { flex-direction: column; align-items: stretch; gap: 15px; }
     .search-bar { max-width: 100%; }
     .header-links { justify-content: space-between; padding: 0 10px; }
     
-    /* 2. Thanh địa chỉ: Tràn viền, chia làm 2 cột */
-    .address-list { flex-wrap: wrap; }
-    .address-list li { width: 48%; justify-content: center; font-size: 11px; padding: 8px 5px; }
+    .vip-address-list { animation: marquee-vip 15s linear infinite; gap: 15px;}
+    .vip-pill { font-size: 13px; padding: 5px 15px 5px 6px; }
+    .pill-icon { width: 30px; height: 30px; font-size: 14px; margin-right: 8px; }
+    .vip-pill span strong { font-size: 14px; }
 
-    /* 3. Bố cục Hero: Các cột (Danh mục, Banner, Thông tin) xếp chồng lên nhau */
     .hero-section { flex-direction: column; }
     .sidebar, .right-info { width: 100%; }
-    .big-banner { height: 200px; } /* Thu lùn banner chính lại cho đỡ tốn diện tích */
+    .big-banner { height: 200px; }
     
-    /* FIX MEGA MENU: Trên điện thoại không cho bay ngang nữa mà trượt xuống dọc */
-    .submenu {
-        position: relative;
-        left: 0; 
-        width: 100%;
-        flex-direction: column;
-        border-radius: 0;
-        box-shadow: none;
-        padding: 10px;
-        gap: 10px;
-    }
+    .submenu { position: relative; left: 0; width: 100%; flex-direction: column; border-radius: 0; box-shadow: none; padding: 10px; gap: 10px; }
     .submenu-col { border-bottom: 1px solid #eee; padding-bottom: 10px; }
 
-    /* 4. Banner phụ & Logo Thương hiệu */
     .sub-banners { flex-direction: column; }
-    .brand-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } /* Hiển thị 3 logo 1 hàng */
+    .banner-container { flex-direction: column; gap: 10px; }
+    
+    .brand-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .brand-item { padding: 10px; }
     .brand-item img { height: 30px; }
 
-    /* 5. Lưới sản phẩm: Chia 2 cột trên điện thoại (Cực kỳ quan trọng) */
     .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .product-item { padding: 10px; }
-    .product-item img { height: 100px; } /* Ảnh nhỏ lại */
+    .product-item img { height: 100px; }
     .product-item h3 { font-size: 13px; height: 35px; margin: 5px 0; }
     .product-item .specs { font-size: 11px; padding: 5px; }
     .product-item .price { font-size: 15px; margin-bottom: 10px; }
     .btn-buy { padding: 8px; font-size: 12px; }
 
-    /* 6. Cửa sổ nổi (Mua hàng, Giỏ hàng) */
+    .email-newsletter { flex-direction: column; text-align: center; padding: 25px 20px; }
+    .newsletter-form { width: 100%; flex-direction: column; height: auto; gap: 10px;}
+    .newsletter-form input { padding: 15px; border-radius: 8px; text-align: center;}
+    .newsletter-form button { padding: 15px; border-radius: 8px; }
+
     .modal-content { width: 95%; padding: 20px; }
-    .modal-body { flex-direction: column; }
-    .modal-img-container, .modal-info { width: 100%; }
-    .modal-img-container { margin-bottom: 15px; }
-    #cart-items { max-height: 250px; } /* Giỏ hàng lùn lại để không bị khuất nút bấm */
+    #cart-items { max-height: 250px; }
     
-    /* 7. Bộ lọc giá: Tràn màn hình */
     .sort-box { text-align: center !important; }
     .sort-select { width: 100%; }
-
-    /* 8. Cụm nút liên hệ nổi: Nhỏ gọn lại */
+    
     .floating-contact { bottom: 10px; left: 10px; gap: 10px; transform: scale(0.85); transform-origin: bottom left;}
-
-    /* 9. Khung Thông Báo Đơn Hàng Ảo (FOMO) */
     .fake-sale-popup { width: calc(100% - 40px); right: -120%; }
     .fake-sale-popup.show { right: 20px; }
 }
 
-/* Dành riêng cho màn hình điện thoại siêu nhỏ (như iPhone SE) */
 @media screen and (max-width: 400px) {
-    .address-list li { width: 100%; } /* Danh sách địa chỉ thành 1 cột */
-    .brand-grid { grid-template-columns: repeat(2, 1fr); } /* Logo thành 2 cột */
+    .brand-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: 1fr; } /* Hiển thị 1 cột trên điện thoại quá nhỏ */
 }
