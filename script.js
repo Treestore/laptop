@@ -41,7 +41,7 @@ if (searchInput) {
                 searchSuggestions.style.display = "block"; 
                 filteredProducts.forEach(product => {
                     const li = document.createElement("li");
-                    li.innerHTML = `<img src="${product.image}" alt=""><div class="suggest-info"><span class="suggest-name">${product.name}</span><span class="suggest-price">${product.price}</span></div>`;
+                    li.innerHTML = `<img src="images/${product.image}" alt=""><div class="suggest-info"><span class="suggest-name">${product.name}</span><span class="suggest-price">${product.price}</span></div>`;
                     li.addEventListener("click", function() {
                         searchInput.value = product.name; 
                         searchSuggestions.style.display = "none"; 
@@ -221,7 +221,7 @@ function renderCart() {
             div.style.cssText = "display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px dashed #eee;";
             div.innerHTML = `
                 <div style="display:flex; align-items:center; flex:1;">
-                    <img src="${item.image}" style="width: 60px; height: 60px; object-fit: contain; border: 1px solid #ccc; border-radius: 5px; margin-right: 15px;">
+                    <img src="images/${item.image}" style="width: 60px; height: 60px; object-fit: contain; border: 1px solid #ccc; border-radius: 5px; margin-right: 15px;">
                     <div>
                         <div style="font-size: 14px; font-weight: bold; color: #333; margin-bottom: 5px;">${item.name}</div>
                         <div style="font-size: 14px; font-weight: bold; color: var(--price-red);">${item.price}</div>

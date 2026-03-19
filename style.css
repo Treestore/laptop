@@ -72,7 +72,13 @@ ul { list-style: none; }
 .header-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .logo { font-size: 28px; font-weight: bold; color: var(--primary-orange); display: flex; align-items: center; gap: 8px; text-transform: uppercase; cursor: pointer; }
 
-.search-bar { flex: 1; display: flex; max-width: 450px; position: relative; }
+.search-bar { 
+    flex: 1; 
+    display: flex; 
+    max-width: 450px; 
+    position: relative; 
+    margin-top: 8px; /* Thêm dòng này để đẩy thanh tìm kiếm xuống */
+}
 .search-bar input { width: 100%; padding: 10px 15px; border: none; border-radius: 20px 0 0 20px; outline: none; font-size: 14px; }
 .search-bar button { background-color: var(--primary-orange); border: none; padding: 10px 20px; border-radius: 0 20px 20px 0; cursor: pointer; color: black; font-weight: bold; font-size: 16px; transition: 0.2s; }
 .search-bar button:hover { background-color: #e67e00; }
@@ -232,56 +238,47 @@ footer { background: var(--header-bg); color: white; text-align: center; padding
 .fake-sale-close:hover { color: red; }
 
 
-/* ================= 11. TỐI ƯU ĐIỆN THOẠI (RESPONSIVE TOÀN DIỆN) ================= */
-@media screen and (max-width: 768px) {
-    .header-top { flex-direction: column; align-items: stretch; gap: 15px; }
-    .search-bar { max-width: 100%; }
-    .header-links { justify-content: space-between; padding: 0 10px; }
-    
-    .vip-address-list { animation: marquee-vip 15s linear infinite; gap: 15px;}
-    .vip-pill { font-size: 13px; padding: 5px 15px 5px 6px; }
-    .pill-icon { width: 30px; height: 30px; font-size: 14px; margin-right: 8px; }
-    .vip-pill span strong { font-size: 14px; }
+/* =======================================================================
+   TỐI ƯU HÓA MOBILE CHUYÊN SÂU (SAFARI iOS & CHROME ANDROID)
+======================================================================= */
 
-    .hero-section { flex-direction: column; }
-    .sidebar, .right-info { width: 100%; }
-    .big-banner { height: 200px; }
-    
-    .submenu { position: relative; left: 0; width: 100%; flex-direction: column; border-radius: 0; box-shadow: none; padding: 10px; gap: 10px; }
-    .submenu-col { border-bottom: 1px solid #eee; padding-bottom: 10px; }
-
-    .sub-banners { flex-direction: column; }
-    .banner-container { flex-direction: column; gap: 10px; }
-    
-    .brand-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .brand-item { padding: 10px; }
-    .brand-item img { height: 30px; }
-
-    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .product-item { padding: 10px; }
-    .product-item img { height: 100px; }
-    .product-item h3 { font-size: 13px; height: 35px; margin: 5px 0; }
-    .product-item .specs { font-size: 11px; padding: 5px; }
-    .product-item .price { font-size: 15px; margin-bottom: 10px; }
-    .btn-buy { padding: 8px; font-size: 12px; }
-
-    .email-newsletter { flex-direction: column; text-align: center; padding: 25px 20px; }
-    .newsletter-form { width: 100%; flex-direction: column; height: auto; gap: 10px;}
-    .newsletter-form input { padding: 15px; border-radius: 8px; text-align: center;}
-    .newsletter-form button { padding: 15px; border-radius: 8px; }
-
-    .modal-content { width: 95%; padding: 20px; }
-    #cart-items { max-height: 250px; }
-    
-    .sort-box { text-align: center !important; }
-    .sort-select { width: 100%; }
-    
-    .floating-contact { bottom: 10px; left: 10px; gap: 10px; transform: scale(0.85); transform-origin: bottom left;}
-    .fake-sale-popup { width: calc(100% - 40px); right: -120%; }
-    .fake-sale-popup.show { right: 20px; }
+/* 1. Xóa cái khung viền màu xám mờ mờ mọc ra khi dùng ngón tay chạm vào nút/link */
+a, button, .variant-btn, .product-item, .open-modal-trigger, .header-item, .vip-pill {
+    -webkit-tap-highlight-color: transparent !important;
 }
 
-@media screen and (max-width: 400px) {
-    .brand-grid { grid-template-columns: repeat(2, 1fr); }
-    .product-grid { grid-template-columns: 1fr; } /* Hiển thị 1 cột trên điện thoại quá nhỏ */
+/* 2. Xóa giao diện bóng bẩy mặc định sến súa của Safari gắn lên Form/Button */
+input, textarea, button, select {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 5px; /* Ép nó vuông vắn hoặc bo góc theo ý mình */
+}
+
+/* 3. ĐẶC TRỊ IPHONE: Ép chữ trong ô nhập liệu phải bằng hoặc to hơn 16px. 
+Nếu nhỏ hơn 16px, iPhone sẽ tự động zoom to tổ chảng màn hình khi khách bấm vào điền form */
+input[type="text"], input[type="tel"], input[type="email"], textarea, .checkout-input {
+    font-size: 16px !important; 
+}
+
+/* 4. Chống lỗi thanh cuộn bị rít, giật giật trên màn hình cảm ứng của Apple */
+body, .modal-content, #cart-items, .suggestions-list {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 5. Tối ưu khoảng trống đáy màn hình cho các dòng iPhone "Tai thỏ" hoặc "Dynamic Island"
+(Tránh việc các nút gọi điện bị cái thanh vuốt home của iPhone đè lên) */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .floating-contact {
+        bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    .fake-sale-popup {
+        bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+}
+
+/* 6. Fix lỗi background fixed trên Safari làm web giật lag */
+@media screen and (max-width: 768px) {
+    body {
+        background-attachment: scroll !important; /* Mobile phải để scroll mới mượt */
+    }
 }
